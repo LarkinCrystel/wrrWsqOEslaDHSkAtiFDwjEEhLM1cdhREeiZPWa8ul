@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="Content-Type" content="text/html; charset=GBK" />
+	<meta name="renderer" content="webkit">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+	<meta name="viewport" content="width=device-width, minimal-ui, user-scalable=no, initial-scale=1.0">
+	<meta charset="utf-8">
+	<meta http-equiv="x-ua-compatible" content="ie=edge">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>一证一码便民服务</title>
+
+
+
+
+
+	<link rel="stylesheet" href="css/yzym.css?ver=1742288115532">
+	<script type="text/javascript">
+		var ctx = "/d-ghrer/rerpos";
+		var failFlag = "";
+		var message = "";
+		var reg_unit_id = "100001712984";
+		var reg_unit_type = "2";
+
+		window.onload = function () {
+			if (message) {
+				alert(message);
+			}
+			/* if (message) {
+				showProcessResult(message);
+			} */
+		}
+
+		function showProcessResult(message) {
+			document.getElementById("div_note").style.display = "block";
+			document.getElementById("div_note").innerHTML = '<h2>提示</h2><p>' + message + '</p>'
+		}
+
+		function toDetails() {
+			var dy = "否";
+			var cf = "否";
+			var yy = "否";
+			var cert_type = "";
+			if (dy == '是') {
+				cert_type = "抵押";
+			}
+			if (cf == '是') {
+				cert_type = "查封";
+			}
+			if (yy == '是') {
+				cert_type = "异议";
+			}
+			var url = "Qr!toCertDetailInfoPage.action?cert_no=" +
+				encodeURI(encodeURI("粤（2022）深圳市不动产权第0033390号")) + "&cert_type=" + encodeURI(encodeURI(cert_type)) +
+				"&unit_id=100001712984&unit_type=2";
+			window.location.href = url;
+		}
+
+		function toPhoto(file_type) {
+			var url = "Qr!toPhotoInfoPage.action?reg_unit_id=" + reg_unit_id + "&reg_unit_type=" + reg_unit_type +
+				"&file_type=" + file_type + "&cert_no=" + encodeURI(encodeURI("粤（2022）深圳市不动产权第0033390号"));
+			window.location.href = url;
+		}
+
+		function toSwZdt() {
+			window.location.href = "viewZdt.html";
+		}
+	</script>
+</head>
+
+<body>
+	<div class="main">
+		<input type="hidden" id="reg_unit_id" name="reg_unit_id" value="100001712984" />
+		<input type="hidden" id="reg_unit_type" name="reg_unit_type" value="2" />
+		<h2>基本信息</h2>
+		<div class="info"><span class="title">权证号码</span><span class="text">粤（2022）深圳市不动产权第0033390号</span></div>
+		<div class="info"><span class="title">权证状态</span><span class="text">有效</span></div>
+		<div class="info"><span class="title">产权共有方式</span><span class="text">单独所有</span></div>
+		<div class="info"><span class="title">座落</span><span class="text">福田区香蜜湖街道侨香村1栋A座12C</span></div>
+
+
+		<h2>限制权利情况</h2>
+		<div class="yes-n">
+			<p class="y">是否抵押</p>
+			<p>否</p>
+		</div>
+		<div class="yes-n">
+			<p class="y">是否查封</p>
+			<p>否</p>
+		</div>
+		<div class="yes-n">
+			<p class="y">是否异议</p>
+			<p>否</p>
+		</div>
+		<div class="link">
+
+
+
+			<a class="linkbutton" href="./linkbutton2.html" onclick="javascript: toPhoto('43')">宗地图</a>
+			<!-- <a class="linkbutton" href="#" onclick="javascript: toPhoto('62')">房地产平面图 </a> -->
+
+			<a class="linkbutton" href="./linkbutton.html" onclick="javascript: toDetails()">不动产自然状况</a>
+		</div>
+		<div id="div_note" class="note" style="display: none">
+			<h2>提示</h2>
+			<p id="p_message"></p>
+		</div>
+
+
+
+
+	</div>
+</body>
+
+</html>
